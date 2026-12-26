@@ -18,6 +18,12 @@ find_package(Threads REQUIRED)
 # Include libserial for serial communication
 # Typical find_package() does not work for libserial, for reference see:
 # https://github.com/crayzeewulf/libserial/issues/113#issuecomment-432245159
+# gflags was linked by bare name with no find_package anywhere, which resolves only where
+# /usr/include and /usr/lib are implicit search paths. On macOS it lives in a package-manager prefix,
+# so applications/ failed with "'gflags/gflags.h' file not found". gflags ships a CMake config that
+# defines a plain `gflags` target, so finding it is enough and the existing link lines are unchanged.
+find_package(gflags REQUIRED)
+
 find_package(PkgConfig)
 pkg_check_modules(SERIAL libserial)
 
